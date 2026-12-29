@@ -138,6 +138,105 @@
   }
 
   // ===========================================================================
+  // BLANK-SPACE CURSOR AURA & FLOATING SCROLL ICON
+  // ===========================================================================
+  function initBlankSpaceGlow() {
+    const spot = $("cursorAuraSpot");
+    if (!spot) return;
+
+    let tx = window.innerWidth / 2;
+    let ty = window.innerHeight / 2;
+    let cx = tx;
+    let cy = ty;
+    let active = false;
+    let raf = null;
+
+    const loop = () => {
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      spot.style.transform = `translate3d(${cx - 280}px, ${cy - 280}px, 0)`;
+
+      if (active || Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = null;
+      }
+    };
+
+    const handlePointer = (e) => {
+      if (state.reducedMotion) return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!active) {
+        cx = tx;
+        cy = ty;
+        active = true;
+        spot.classList.add("visible");
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
+    window.addEventListener("pointermove", handlePointer, { passive: true });
+    window.addEventListener("pointerdown", handlePointer, { passive: true });
+    document.addEventListener("mouseleave", () => {
+      active = false;
+      spot.classList.remove("visible");
+    });
+  }
+
+  function initFloatingIconMotion() {
+    const navMark = document.querySelector(".brand-mark");
+    const floatBtn = $("floatingBrandBtn");
+    if (!floatBtn) return;
+
+    let lastY = window.scrollY;
+    let settleTimer = null;
+
+    if (navMark) {
+      navMark.addEventListener(
+        "animationend",
+        () => {
+          navMark.style.animation = "none";
+        },
+        { once: true }
+      );
+    }
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+
+      const shouldShow = y > 90;
+      floatBtn.classList.toggle("show", shouldShow);
+
+      if (state.reducedMotion) return;
+
+      const navOffset = Math.max(-6, Math.min(6, -delta * 0.25));
+      const btnOffset = Math.max(-12, Math.min(12, -delta * 0.45));
+
+      if (navMark && navMark.style.animation === "none") {
+        navMark.style.transform = `translate3d(0, ${navOffset}px, 0) scale(1.04)`;
+      }
+      floatBtn.style.setProperty("--scroll-float", `${btnOffset}px`);
+
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        if (navMark && navMark.style.animation === "none") {
+          navMark.style.transform = "translate3d(0, 0, 0) scale(1)";
+        }
+        floatBtn.style.setProperty("--scroll-float", "0px");
+      }, 140);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    floatBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: state.reducedMotion ? "auto" : "smooth" });
+    });
+  }
+
+  // ===========================================================================
   // SPRING PILL SLIDERS & REVEAL MOTION
   // ===========================================================================
   function movePill(groupEl, targetItem) {
@@ -940,7 +1039,6 @@
     $("drawerBadge").textContent = String(savedTotal);
     $("drawerBadge").classList.toggle("hidden", savedTotal === 0);
 
-    // 1. Right-Panel Journey-Line History
     const jList = $("journeyHistoryList");
     if (!state.history.length) {
       jList.innerHTML = `<div class="journey-empty">Your recent language journeys appear here.</div>`;
@@ -968,7 +1066,6 @@
       });
     }
 
-    // 2. Drawer Saved & History Lists
     const drawDrawerList = (el, items, emptyMsg) => {
       if (!items.length) {
         el.className = "drawer-list empty";
@@ -1489,6 +1586,8 @@
   (async function boot() {
     initThemeAndMotion();
     initEdgeGlow();
+    initBlankSpaceGlow();
+    initFloatingIconMotion();
     await loadLanguages();
     initDrawer();
     initCommandPalette();

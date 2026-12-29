@@ -1,7 +1,7 @@
 /* ============================================================================
    VERBA — APPLE-INSPIRED CALM ARCHITECTURE
    Single Accent (Teal) · Neutral Charcoal · Soft Off-White
-   Solid Quiet Panels · Subtle Transparent Glass Seam & Cursor-Tracked Edge Light
+   Solid Quiet Panels · Transparent Glass Seam · Cursor Aura & Floating Icon
    ============================================================================ */
 
 :root {
@@ -130,6 +130,52 @@ h1, h2, h3 {
 }
 
 /* ============================================================================
+   BLANK-SPACE AMBIENT CURSOR GLOW (LIGHT & DARK TUNED)
+   ============================================================================ */
+.cursor-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursor-aura-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.45s var(--ease-calm);
+  /* Light mode: soft misty teal & pearl warmth on off-white */
+  background: radial-gradient(
+    circle,
+    rgba(13, 148, 136, 0.14) 0%,
+    rgba(20, 184, 166, 0.06) 36%,
+    rgba(148, 163, 184, 0.03) 58%,
+    transparent 74%
+  );
+}
+
+[data-theme="dark"] .cursor-aura-spot {
+  /* Dark mode: calm sea-teal & slate-silver radiance on deep charcoal */
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.17) 0%,
+    rgba(13, 148, 136, 0.075) 36%,
+    rgba(148, 163, 184, 0.035) 58%,
+    transparent 74%
+  );
+}
+
+.cursor-aura-spot.visible {
+  opacity: 1;
+}
+
+/* ============================================================================
    LIQUID GLASS (NAVIGATION & FLOATING CONTROLS)
    ============================================================================ */
 .liquid-glass {
@@ -171,6 +217,7 @@ h1, h2, h3 {
   min-height: 44px;
 }
 
+/* Startup Float-In & Scroll-Buoyant Brand Icon */
 .brand-mark {
   width: 32px;
   height: 32px;
@@ -180,6 +227,27 @@ h1, h2, h3 {
   display: grid;
   place-items: center;
   border: 1px solid rgba(20, 184, 166, 0.38);
+  will-change: transform, opacity;
+  animation: verbaFloatIn 0.85s var(--spring) both;
+  transition: transform 0.42s var(--spring), box-shadow 0.3s ease;
+}
+
+@keyframes verbaFloatIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.76);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.05);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
 }
 
 .brand-name {
@@ -454,6 +522,8 @@ h1, h2, h3 {
    PAGE LAYOUT & HERO
    ============================================================================ */
 .page-wrap {
+  position: relative;
+  z-index: 1;
   max-width: 1220px;
   margin: 0 auto;
   padding: 10px 16px 72px;
@@ -788,7 +858,6 @@ h1, h2, h3 {
   flex: 1;
 }
 
-/* Subtle light-transparent glass hairline divider in the gap between Input & Output panes */
 .dark-split::before {
   content: "";
   position: absolute;
@@ -1207,7 +1276,6 @@ h1, h2, h3 {
   z-index: 1;
 }
 
-/* Crisp 1.25px glassy border light that follows the cursor along panel edges */
 .edge-glow::before {
   content: "";
   position: absolute;
@@ -1230,7 +1298,6 @@ h1, h2, h3 {
   z-index: 3;
 }
 
-/* Subtle, light transparent sheen that moves smoothly with the cursor */
 .edge-glow::after {
   content: "";
   position: absolute;
@@ -1510,6 +1577,8 @@ h1, h2, h3 {
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid var(--border);
   background: var(--card-bg);
 }
@@ -1527,6 +1596,66 @@ h1, h2, h3 {
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; min-height: 36px; display: inline-flex; align-items: center; }
 .footer-links a:hover { color: var(--teal); }
+
+/* ============================================================================
+   FLOATING VERBA SCROLL ICON (BOTTOM-RIGHT)
+   ============================================================================ */
+.floating-brand-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 48;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 28px, 0) scale(0.75);
+  transition:
+    opacity 0.35s var(--ease-calm),
+    transform 0.52s var(--spring),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.floating-brand-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, var(--scroll-float, 0px), 0) scale(1);
+}
+
+.floating-brand-btn.show:hover {
+  border-color: var(--teal-border);
+  transform: translate3d(0, -4px, 0) scale(1.08);
+  box-shadow:
+    0 18px 36px -10px rgba(13, 148, 136, 0.28),
+    var(--glass-highlight);
+}
+
+.floating-brand-btn.show:active {
+  transform: translate3d(0, 0, 0) scale(0.94);
+}
+
+.floating-brand-core {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ws-dark-bg);
+  color: #f5f5f2;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(20, 184, 166, 0.45);
+  animation: gentleIdleBob 3.8s ease-in-out infinite;
+}
+
+@keyframes gentleIdleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
 
 /* ============================================================================
    FLOATING LIQUID GLASS CONTROLS & SLIM SCROLLBARS
@@ -1736,8 +1865,11 @@ kbd {
 .hidden { display: none !important; }
 
 /* Reduced Motion */
+body.reduced-motion .cursor-aura,
 body.reduced-motion .edge-glow::before,
 body.reduced-motion .edge-glow::after { display: none !important; }
+body.reduced-motion .floating-brand-core,
+body.reduced-motion .brand-mark { animation: none !important; }
 body.reduced-motion *,
 body.reduced-motion *::before,
 body.reduced-motion *::after {
@@ -1746,7 +1878,8 @@ body.reduced-motion *::after {
   transition-duration: 0.05s !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  .edge-glow::before, .edge-glow::after { display: none !important; }
+  .cursor-aura, .edge-glow::before, .edge-glow::after { display: none !important; }
+  .floating-brand-core, .brand-mark { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -1789,6 +1922,12 @@ body.reduced-motion *::after {
   .nav-links, .cmd-kbd { display: none; }
   .cmd-btn { width: 44px; padding: 0; justify-content: center; }
   .mobile-dock { display: flex; }
+  .floating-brand-btn {
+    right: 14px;
+    bottom: 80px;
+    width: 48px;
+    height: 48px;
+  }
   .site-footer { padding-bottom: 74px; }
   .toast { bottom: 78px; }
   .features-grid, .practice-grid, .photo-grid, .bilingual-row, .conv-inputs {
