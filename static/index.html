@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verba — Say it naturally, in any language.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%2316181c'/%3E%3Crect x='2.75' y='2.75' width='58.5' height='58.5' rx='17.25' fill='none' stroke='%2314b8a6' stroke-opacity='0.65' stroke-width='2'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='%2314b8a6'/%3E%3Cg transform='translate(15,16) scale(1.42)' fill='none' stroke='%23f5f5f2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%2316181c'/%3E%3Crect x='2.75' y='2.75' width='58.5' height='58.5' rx='17.25' fill='none' stroke='%2314b8a6' stroke-opacity='0.65' stroke-width='2'/%3E%3Ccircle cx='48' cy='16' r='4.5' fill='%2314b8a6'/%3E%3Cg transform='translate(15,16) scale(1.42)' fill='none' stroke='%23f5f5f2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Sticky Header Shell (Solid top mask prevents any content peeking above navbar) -->
+  <header class="nav-shell">
+    <nav class="nav-bar liquid-glass" aria-label="Primary Navigation">
+      <a href="#translator" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+          </svg>
+        </span>
+        <span class="brand-name">Verba</span>
+      </a>
+
+      <div class="pill-group nav-links" id="navPillGroup">
+        <span class="pill-slider" aria-hidden="true"></span>
+        <a href="#translator" class="pill-item active" data-section="translator">Translate</a>
+        <a href="#features" class="pill-item" data-section="features">Features</a>
+        <a href="#languages" class="pill-item" data-section="languages">Languages</a>
+        <a href="#practice" class="pill-item" data-section="practice">Practice</a>
+        <a href="#faq" class="pill-item" data-section="faq">FAQ</a>
+      </div>
+
+      <div class="nav-controls">
+        <button type="button" id="cmdOpenBtn" class="cmd-btn" title="Quick Search (Ctrl+K)" aria-label="Open Quick Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span class="cmd-kbd">Ctrl K</span>
+        </button>
+
+        <button type="button" id="drawerOpenBtn" class="round-btn badge-host" title="Saved Phrases & History" aria-label="Open Saved Phrases and History">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="drawerBadge" class="count-dot hidden">0</span>
+        </button>
+
+        <button type="button" id="motionToggle" class="round-btn" title="Toggle Reduced Motion" aria-label="Toggle Reduced Motion" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </button>
+
+        <button type="button" id="themeToggle" class="round-btn" title="Switch Light or Dark Mode" aria-label="Switch Theme">
+          <svg id="sunIcon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <!-- ==================== HERO & UNIFIED WORKSPACE ==================== -->
+    <section id="translator" class="hero-section">
+      <div class="hero-header">
+        <h1 class="hero-title">Say it naturally, in&nbsp;any&nbsp;language.</h1>
+        <p class="hero-subtitle">Clear translation for text, voice, photos, documents, and live conversations.</p>
+      </div>
+
+      <!-- One Large Rounded Workspace: 2/3 Dark Textured Left + Glass Seam + 1/3 Light Right -->
+      <div class="workspace-shell">
+        <!-- LEFT PANEL (~2/3): Dark Softly Textured Translator -->
+        <div class="workspace-left">
+          <!-- Smooth Curved Top-Left Notch holding Mode Switcher -->
+          <div class="workspace-top-row">
+            <div class="notch-tab" aria-label="Translation Modes">
+              <div class="pill-group mode-pills" id="modePillGroup" role="tablist">
+                <span class="pill-slider" aria-hidden="true"></span>
+                <button type="button" class="pill-item active" data-mode="text" role="tab" aria-selected="true">Text</button>
+                <button type="button" class="pill-item" data-mode="photo" role="tab" aria-selected="false">Photo</button>
+                <button type="button" class="pill-item" data-mode="document" role="tab" aria-selected="false">Document</button>
+                <button type="button" class="pill-item" data-mode="conversation" role="tab" aria-selected="false">Conversation</button>
+              </div>
+            </div>
+
+            <!-- Tone Pills on Dark Surface -->
+            <div class="pill-group tone-pills" id="tonePillGroup" role="radiogroup" aria-label="Tone">
+              <span class="pill-slider" aria-hidden="true"></span>
+              <button type="button" class="pill-item active" data-tone="standard" aria-checked="true">Standard</button>
+              <button type="button" class="pill-item" data-tone="formal" aria-checked="false">Formal</button>
+              <button type="button" class="pill-item" data-tone="casual" aria-checked="false">Casual</button>
+            </div>
+          </div>
+
+          <!-- ========== MODE 1: TEXT TRANSLATOR ========== -->
+          <div id="mode-text" class="mode-panel active">
+            <!-- Language Journey Line with Traveling Dot -->
+            <div class="lang-journey-bar" id="langJourneyBar">
+              <div class="lang-picker" id="sourcePicker">
+                <button type="button" class="lang-pill-btn" id="sourceTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="node-dot hollow" aria-hidden="true"></span>
+                  <span class="lang-btn-text" id="sourceLabel">Auto Detect</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="lang-dropdown liquid-glass hidden" id="sourceDropdown" role="listbox">
+                  <input type="search" class="lang-search" id="sourceSearch" placeholder="Search language…" aria-label="Search source language" />
+                  <div class="lang-list" id="sourceList"></div>
+                </div>
+              </div>
+
+              <div class="journey-track-wrap" aria-hidden="true">
+                <div class="journey-rail">
+                  <span class="travel-dot" id="travelDot"></span>
+                </div>
+                <button type="button" id="swapBtn" class="round-swap-btn" title="Swap Languages (Ctrl+Shift+S)" aria-label="Swap Languages">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 16V4M7 4L3 8M7 4l4 4" />
+                    <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="lang-picker" id="targetPicker">
+                <button type="button" class="lang-pill-btn" id="targetTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="node-dot filled" aria-hidden="true"></span>
+                  <span class="lang-btn-text" id="targetLabel">Arabic · العربية</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="lang-dropdown liquid-glass hidden" id="targetDropdown" role="listbox">
+                  <input type="search" class="lang-search" id="targetSearch" placeholder="Search language…" aria-label="Search target language" />
+                  <div class="lang-list" id="targetList"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Source & Target Split inside Dark Workspace -->
+            <div class="dark-split">
+              <!-- Input Pane -->
+              <div class="dark-pane input-pane">
+                <div class="pane-meta-row">
+                  <span id="detectedBadge" class="small-pill dark">Auto-detect</span>
+                  <button type="button" id="clearBtn" class="text-btn hidden">Clear</button>
+                </div>
+
+                <textarea
+                  id="sourceInput"
+                  placeholder="Write, paste, or speak…"
+                  maxlength="5000"
+                  spellcheck="false"
+                  aria-label="Source text"
+                ></textarea>
+
+                <div id="inputWaveWrap" class="wave-bar hidden" aria-hidden="true">
+                  <canvas id="inputWaveCanvas" width="320" height="36"></canvas>
+                  <span class="wave-label">Listening</span>
+                </div>
+
+                <div class="pane-actions">
+                  <div class="action-cluster">
+                    <button type="button" id="micBtn" class="round-btn dark" title="Speak" aria-label="Start Voice Input">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                      </svg>
+                    </button>
+                    <button type="button" id="listenSourceBtn" class="round-btn dark" title="Listen to original" aria-label="Listen to source text">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                      </svg>
+                    </button>
+                    <span id="charCount" class="counter-text">0 / 5,000</span>
+                  </div>
+
+                  <button type="button" id="translateBtn" class="teal-btn" title="Translate (Ctrl+Enter)">Translate</button>
+                </div>
+              </div>
+
+              <!-- Output Pane -->
+              <div class="dark-pane output-pane">
+                <div class="pane-meta-row">
+                  <span id="engineBadge" class="small-pill dark">Tap any word</span>
+                  <div class="meta-right">
+                    <button type="button" id="verifyMeaningBtn" class="small-pill action hidden" title="Check meaning by translating back">Check meaning</button>
+                    <span id="latencyBadge" class="counter-text"></span>
+                  </div>
+                </div>
+
+                <div class="output-body">
+                  <div id="targetOutput" class="translation-text placeholder" aria-live="polite">
+                    Translation appears here
+                  </div>
+                  <div id="pronunciationGuide" class="pronunciation-line hidden"></div>
+                  <div id="alternativesRow" class="alternatives-row hidden"></div>
+
+                  <div id="verifyBox" class="verify-card hidden">
+                    <div class="verify-head">
+                      <span id="verifyMeta" class="verify-label">Back-translation</span>
+                      <button type="button" id="verifyCloseBtn" class="text-btn" aria-label="Close meaning check">Close</button>
+                    </div>
+                    <div id="verifyText" class="verify-content"></div>
+                  </div>
+                </div>
+
+                <div id="outputWaveWrap" class="wave-bar hidden" aria-hidden="true">
+                  <canvas id="outputWaveCanvas" width="320" height="36"></canvas>
+                  <span class="wave-label">Speaking</span>
+                </div>
+
+                <div class="pane-actions">
+                  <div class="action-cluster">
+                    <button type="button" id="listenTargetBtn" class="round-btn dark" title="Listen (Ctrl+L)" aria-label="Listen to translation">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                      </svg>
+                    </button>
+                    <button type="button" id="speedBtn" class="pill-toggle dark" title="Playback speed">1.0x</button>
+                    <button type="button" id="savePhraseBtn" class="round-btn dark" title="Save phrase" aria-label="Save phrase">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                      </svg>
+                    </button>
+                    <button type="button" id="shareBtn" class="round-btn dark" title="Share" aria-label="Share translation">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <button type="button" id="copyBtn" class="ghost-pill-btn dark">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== MODE 2: PHOTO TRANSLATOR ========== -->
+          <div id="mode-photo" class="mode-panel">
+            <div class="submode-head">
+              <p class="submode-desc">Read text from a photo or screenshot in 15 scripts.</p>
+              <div class="submode-selects">
+                <select id="photoOcrLang" class="dark-select" aria-label="Image script">
+                  <option value="eng">Script: English</option>
+                  <option value="ara">Script: Arabic</option>
+                  <option value="ben">Script: Bengali</option>
+                  <option value="hin">Script: Hindi</option>
+                  <option value="urd">Script: Urdu</option>
+                  <option value="spa">Script: Spanish</option>
+                  <option value="fra">Script: French</option>
+                  <option value="deu">Script: German</option>
+                  <option value="jpn">Script: Japanese</option>
+                  <option value="kor">Script: Korean</option>
+                  <option value="chi_sim">Script: Chinese</option>
+                  <option value="rus">Script: Russian</option>
+                  <option value="por">Script: Portuguese</option>
+                  <option value="ita">Script: Italian</option>
+                  <option value="tur">Script: Turkish</option>
+                </select>
+                <select id="photoTargetSelect" class="dark-select" aria-label="Target language"></select>
+              </div>
+            </div>
+
+            <label id="photoDropZone" class="dark-dropzone" for="photoInput">
+              <input type="file" id="photoInput" accept="image/*" hidden />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span id="photoDropLabel">Drop an image here, or tap to choose a file</span>
+            </label>
+
+            <div id="photoPreviewWrap" class="photo-grid hidden">
+              <div class="photo-col">
+                <img id="photoPreviewImg" alt="Selected image preview" />
+                <div id="ocrProgressWrap" class="progress-track hidden">
+                  <div id="ocrProgressFill" class="progress-fill"></div>
+                </div>
+                <div id="ocrStatus" class="status-note">Ready to read image text</div>
+                <button type="button" id="runPhotoOcrBtn" class="teal-btn">Read & Translate</button>
+              </div>
+              <div class="photo-col">
+                <label for="photoExtractedText" class="field-label">Found text</label>
+                <textarea id="photoExtractedText" rows="4" class="dark-mini-input"></textarea>
+                <label class="field-label">Translation</label>
+                <div id="photoTranslatedBox" class="dark-mini-output">Translation will appear here.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== MODE 3: DOCUMENT TRANSLATOR ========== -->
+          <div id="mode-document" class="mode-panel">
+            <div class="submode-head">
+              <p class="submode-desc">Translate PDF, TXT, or Markdown files side by side.</p>
+              <div class="submode-selects">
+                <select id="docTargetSelect" class="dark-select" aria-label="Document target language"></select>
+                <button type="button" id="translateDocBtn" class="teal-btn">Translate File</button>
+                <button type="button" id="downloadDocBtn" class="ghost-pill-btn dark hidden">Download .TXT</button>
+              </div>
+            </div>
+
+            <label id="docDropZone" class="dark-dropzone" for="docInput">
+              <input type="file" id="docInput" accept=".pdf,.txt,.md" hidden />
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="docDropLabel">Drop a PDF, TXT, or Markdown file here</span>
+            </label>
+
+            <div id="docStatus" class="status-note hidden"></div>
+            <div id="docSegments" class="bilingual-list"></div>
+          </div>
+
+          <!-- ========== MODE 4: LIVE CONVERSATION ========== -->
+          <div id="mode-conversation" class="mode-panel">
+            <div class="submode-head">
+              <div class="conv-langs">
+                <select id="convLangA" class="dark-select" aria-label="Person A language"></select>
+                <span class="conv-sep" aria-hidden="true">↔</span>
+                <select id="convLangB" class="dark-select" aria-label="Person B language"></select>
+              </div>
+              <label class="auto-speak-label">
+                <input type="checkbox" id="convAutoSpeak" checked />
+                <span>Speak replies</span>
+              </label>
+            </div>
+
+            <div id="convThread" class="conv-thread">
+              <div class="conv-empty">Speak or type on either side to start a conversation.</div>
+            </div>
+
+            <div class="conv-inputs">
+              <div class="conv-row">
+                <input type="text" id="convInputA" placeholder="Person A…" aria-label="Person A message" />
+                <button type="button" id="convMicA" class="round-btn dark" title="Person A voice" aria-label="Person A microphone">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                </button>
+                <button type="button" id="convSendA" class="teal-btn compact">Send</button>
+              </div>
+              <div class="conv-row">
+                <input type="text" id="convInputB" placeholder="Person B…" aria-label="Person B message" />
+                <button type="button" id="convMicB" class="round-btn dark" title="Person B voice" aria-label="Person B microphone">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                </button>
+                <button type="button" id="convSendB" class="ghost-pill-btn dark compact">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL (~1/3): Light Panel with Phrase of the Day + Journey History -->
+        <aside class="workspace-right" aria-label="Phrase of the Day and Recent History">
+          <!-- Phrase of the Day -->
+          <div class="companion-block potd-block">
+            <div class="companion-head">
+              <span class="small-pill light">Phrase of the day</span>
+              <span id="potdLangBadge" class="small-pill teal-tint">Arabic</span>
+            </div>
+
+            <div class="potd-content">
+              <div id="potdPhrase" class="potd-phrase"></div>
+              <div id="potdReading" class="potd-reading"></div>
+              <div id="potdMeaning" class="potd-meaning"></div>
+              <p id="potdNote" class="potd-note"></p>
+            </div>
+
+            <div class="potd-controls">
+              <button type="button" id="potdListenBtn" class="round-btn light" title="Listen to phrase" aria-label="Listen to phrase of the day">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+              <button type="button" id="potdSaveBtn" class="round-btn light" title="Save phrase" aria-label="Save phrase of the day">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </button>
+              <button type="button" id="potdNextBtn" class="ghost-pill-btn light">Next phrase</button>
+            </div>
+          </div>
+
+          <hr class="companion-divider" />
+
+          <!-- Recent History as Journey Lines -->
+          <div class="companion-block history-block">
+            <div class="companion-head">
+              <span class="small-pill light">Recent history</span>
+              <button type="button" id="openLibraryInlineBtn" class="text-btn light">View all</button>
+            </div>
+
+            <div id="journeyHistoryList" class="journey-history-list">
+              <div class="journey-empty">Your recent language journeys appear here.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES (PLAIN & QUIET) ==================== -->
+    <section id="features" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">Features</span>
+        <h2>Simple tools for everyday&nbsp;translation.</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="quiet-card">
+          <h3>Tap any word</h3>
+          <p>Select any word in your translation to see its direct meaning, pronunciation, and related terms without leaving the page.</p>
+          <button type="button" class="card-link-btn feature-jump" data-try-phrase="Knowledge grows when shared openly." data-try-lang="ar">Try in Arabic →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>Speak and listen</h3>
+          <p>Dictate naturally with your microphone and listen to replies at normal speed or slower 0.75x learner cadence.</p>
+          <button type="button" class="card-link-btn feature-jump" data-try-phrase="Could you speak a little more slowly, please?" data-try-lang="ja">Try in Japanese →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>Check the meaning</h3>
+          <p>Translate your output back into your starting language with one click to confirm idioms and tone before sending.</p>
+          <button type="button" class="card-link-btn feature-jump" data-try-phrase="I want to thank you for your help today." data-try-lang="bn">Try in Bengali →</button>
+        </article>
+
+        <article class="quiet-card">
+          <h3>Photos and documents</h3>
+          <p>Extract text from signs and screenshots across 15 scripts, or read PDF and Markdown files side by side with Arabic and Urdu RTL support.</p>
+          <button type="button" class="card-link-btn feature-jump" data-try-phrase="Welcome, it is a pleasure to meet you today." data-try-lang="ur">Try in Urdu →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== SEARCHABLE LANGUAGES ==================== -->
+    <section id="languages" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">Languages</span>
+        <h2>Thirty-five languages, written&nbsp;natively.</h2>
+      </div>
+
+      <div class="dir-bar quiet-card">
+        <input type="search" id="dirSearch" class="dir-search" placeholder="Search by language name, native script, or code…" aria-label="Search supported languages" />
+        <div class="region-chips" id="regionFilters">
+          <button type="button" class="filter-chip active" data-region="All">All</button>
+          <button type="button" class="filter-chip" data-region="South Asia">South Asia</button>
+          <button type="button" class="filter-chip" data-region="Middle East">Middle East & RTL</button>
+          <button type="button" class="filter-chip" data-region="Europe">Europe</button>
+          <button type="button" class="filter-chip" data-region="East Asia">East Asia</button>
+          <button type="button" class="filter-chip" data-region="Southeast Asia">Southeast Asia</button>
+        </div>
+      </div>
+
+      <div id="languageDirectoryGrid" class="lang-dir-grid"></div>
+    </section>
+
+    <!-- ==================== PRACTICE: FLASHCARDS & QUIZ ==================== -->
+    <section id="practice" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">Practice</span>
+        <h2>Practice what you&nbsp;translate.</h2>
+      </div>
+
+      <div class="practice-grid">
+        <!-- Flashcards -->
+        <article class="quiet-card practice-card">
+          <div class="practice-head">
+            <div>
+              <h3>Flashcards</h3>
+              <p class="muted-note">Curated essentials or your own saved phrases.</p>
+            </div>
+            <select id="deckSelect" class="light-select" aria-label="Select flashcard deck">
+              <option value="essentials">Essentials</option>
+              <option value="saved">Saved phrases</option>
+            </select>
+          </div>
+
+          <div class="flashcard-stage" id="flashcardStage" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="flashcard-inner" id="flashcardInner">
+              <div class="flashcard-face flashcard-front">
+                <span class="small-pill teal-tint" id="fcFrontLang">Arabic</span>
+                <div class="fc-word" id="fcFrontText">شُكْراً جَزِيلاً</div>
+                <span class="fc-sub" id="fcFrontPhonetic">Shukran jazeelan</span>
+                <span class="fc-hint">Tap to reveal meaning</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="small-pill">Meaning</span>
+                <div class="fc-word" id="fcBackText">Thank you very much</div>
+                <span class="fc-sub" id="fcBackNote">Polite everyday expression</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-controls">
+            <button type="button" id="fcPrevBtn" class="ghost-pill-btn">Previous</button>
+            <button type="button" id="fcListenBtn" class="round-btn" title="Listen to card" aria-label="Listen to flashcard">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <span id="fcCounter" class="counter-text">1 / 6</span>
+            <button type="button" id="fcNextBtn" class="teal-btn">Next</button>
+          </div>
+        </article>
+
+        <!-- Quick Quiz -->
+        <article class="quiet-card practice-card">
+          <div class="practice-head">
+            <div>
+              <h3>Quick quiz</h3>
+              <p class="muted-note">Short sample check for common phrases.</p>
+            </div>
+            <span id="quizScoreBadge" class="small-pill teal-tint">Score 0 / 0</span>
+          </div>
+
+          <div class="quiz-box">
+            <div class="small-pill" id="quizLangMeta">Spanish → English</div>
+            <div class="quiz-prompt" id="quizQuestionWord">¿Dónde está la estación?</div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-foot">
+              <span id="quizFeedback" class="muted-note"></span>
+              <button type="button" id="quizNextBtn" class="teal-btn hidden">Next question</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="section-block reveal">
+      <div class="section-head">
+        <span class="small-pill">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How does Verba keep translations reliable?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Your requests go through the local FastAPI server, which uses Google Neural first and automatically switches to MyMemory or Lingva if an upstream service is busy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How do word meanings work?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Tap any word in the translated output to open a small floating card showing its reading, meaning, and dictionary alternatives.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Are Arabic and Urdu supported properly?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Yes. Right-to-left scripts including Arabic, Urdu, Persian, and Hebrew switch text direction and Noto Arabic typography automatically.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Where are my saved phrases and history kept?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>History and saved phrases stay inside your own browser storage. You can export them as a JSON file or clear them at any time from the library drawer.</p>
+          </div>
+        </div>
+
+        <div class="faq-item quiet-card">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Does photo translation upload my images to an external OCR service?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>No. Text recognition runs locally inside your browser using Tesseract.js, and only the extracted text is sent to your server for translation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Verba</span>
+        <p>Calm, clear language translation built with FastAPI and Python.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#translator">Translate</a>
+        <a href="#features">Features</a>
+        <a href="#languages">Languages</a>
+        <a href="#practice">Practice</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Bottom Dock (Liquid Glass) -->
+  <nav class="mobile-dock liquid-glass" aria-label="Mobile Navigation">
+    <a href="#translator" class="dock-item active" data-dock="translator">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>
+      <span>Translate</span>
+    </a>
+    <a href="#languages" class="dock-item" data-dock="languages">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>Languages</span>
+    </a>
+    <a href="#practice" class="dock-item" data-dock="practice">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Practice</span>
+    </a>
+    <button type="button" id="mobileDrawerBtn" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Library</span>
+    </button>
+    <button type="button" id="mobileCmdBtn" class="dock-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+  </nav>
+
+  <!-- Floating Slide-Over Library Drawer (Liquid Glass) -->
+  <div id="drawerBackdrop" class="overlay-backdrop hidden"></div>
+  <aside id="memoryDrawer" class="glass-drawer liquid-glass" aria-label="Saved Phrases and History" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Library</h2>
+      <button type="button" id="drawerCloseBtn" class="round-btn" aria-label="Close library">×</button>
+    </div>
+
+    <div class="pill-group drawer-tabs" id="drawerTabGroup">
+      <span class="pill-slider" aria-hidden="true"></span>
+      <button type="button" class="pill-item active" data-drawer-tab="saved">Saved <span id="savedCount" class="inline-count">0</span></button>
+      <button type="button" class="pill-item" data-drawer-tab="history">History</button>
+    </div>
+
+    <div id="drawerSavedPane" class="drawer-pane active">
+      <div class="drawer-bar">
+        <span class="muted-note">Also available in Flashcards</span>
+        <button type="button" id="exportSavedBtn" class="text-btn">Export JSON</button>
+      </div>
+      <div id="savedList" class="drawer-list empty">Star any translation to save it here.</div>
+    </div>
+
+    <div id="drawerHistoryPane" class="drawer-pane">
+      <div class="drawer-bar">
+        <span class="muted-note">Last 15 translations</span>
+        <button type="button" id="clearHistoryBtn" class="text-btn">Clear all</button>
+      </div>
+      <div id="historyList" class="drawer-list empty">Your recent translations will appear here.</div>
+    </div>
+  </aside>
+
+  <!-- Floating Command Bar (Liquid Glass) -->
+  <div id="cmdBackdrop" class="overlay-backdrop hidden"></div>
+  <div id="cmdModal" class="cmd-modal liquid-glass hidden" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="cmd-search-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="cmdInput" placeholder="Search a language, mode, or action…" autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div id="cmdList" class="cmd-list" role="listbox"></div>
+  </div>
+
+  <!-- Floating Tap-a-Word Popover (Liquid Glass) -->
+  <div id="wordPopover" class="word-popover liquid-glass hidden" role="dialog" aria-label="Word Meaning">
+    <div class="popover-head">
+      <div>
+        <div id="popWord" class="pop-word"></div>
+        <div id="popPron" class="pop-pron"></div>
+      </div>
+      <div class="popover-btns">
+        <button type="button" id="popListenBtn" class="round-btn sm" title="Listen to word" aria-label="Listen to word">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button type="button" id="popCloseBtn" class="round-btn sm" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div id="popMeaning" class="pop-meaning"></div>
+    <div id="popDict" class="pop-dict"></div>
+  </div>
+
+  <!-- Floating Toast (Liquid Glass) -->
+  <div id="toast" class="toast liquid-glass" role="status" aria-live="polite"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
