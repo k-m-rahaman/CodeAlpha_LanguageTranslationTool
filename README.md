@@ -1,71 +1,73 @@
 # Verba — Language Translation Studio
 
-**CodeAlpha Artificial Intelligence Internship — Task 1**
+> **Say it naturally, in any language.**  
+> Clear translation for text, voice, photos, documents, and live conversations — built as **Task 1** of the **CodeAlpha Artificial Intelligence Internship**.
 
-Verba is a full-stack language translation web application built with **FastAPI**, **Python**, and vanilla **HTML/CSS/JavaScript**. It pairs a resilient multi-engine translation backend with a calm, responsive interface supporting 35 languages, voice input/playback, multi-script photo OCR, bilingual document alignment, and interactive practice tools.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-14B8A6?style=flat-square)
+![Zero API Keys](https://img.shields.io/badge/API%20Keys-Zero%20Required-111827?style=flat-square)
 
-## Features
+---
 
-- **Real-Time Text Translation:** Translates across 35 languages with automatic language detection, live debounced translation, phonetic pronunciation guides, and native right-to-left (RTL) support for Arabic, Urdu, Persian, and Hebrew.
-- **Multi-Engine Resilience:** Routes requests through a server-side Python pipeline using Google Neural (`gtx`) with automatic fallback to MyMemory and Lingva APIs.
-- **Tone & Nuance Tools:** Switch between **Standard**, **Formal**, and **Casual** registers, click alternative phrasings, tap any translated word for a floating dictionary lookup, or run a one-click **Check meaning** back-translation.
-- **Voice & Audio:** Browser speech dictation, normal (`1.0x`) and slower (`0.75x`) learner text-to-speech playback via `gTTS`, and a Web Audio reactive waveform.
-- **Photo OCR Mode:** Extract text locally in the browser across 15 scripts using `Tesseract.js` and translate it instantly.
-- **Bilingual Document Mode:** Upload `.pdf`, `.txt`, or `.md` files to inspect translated paragraphs side by side against the original text and export the result as `.txt`.
-- **Live Conversation Mode:** Two-way cross-language dialogue with microphone input and optional automatic speech playback.
-- **Learning & Library:** Daily Phrase of the Day, journey-line Recent History, Saved Phrasebook with JSON export, flip Flashcards (synced with saved phrases), Quick Vocabulary Quiz, Light/Dark themes, and `Ctrl+K` quick command search.
+## Overview
+
+**Verba** is a locally-run, full-stack language translation workspace built with a **Python + FastAPI** backend and a custom **HTML, CSS, and JavaScript** frontend. Designed with zero paid API keys and a clean minimalist interface, it combines automatic multi-engine failover with tone controls, audio playback, document translation, and daily language practice.
+
+---
+
+## Key Features
+
+- **Multi-Engine Fallback Pipeline:** Automatically routes translation requests through fallback providers when an engine times out or hits rate limits, reporting live response latency (`ms`).
+- **Four Translation Modes:** Supports **Text**, **Photo**, **Document**, and **Conversation** workflows in one workspace.
+- **Tone & Meaning Verification:** Switch between **Standard**, **Formal**, and **Casual** tones, with built-in **Auto Detect**, language swapping, and **Check Meaning** verification.
+- **Phonetic Transliteration & TTS Audio:** Displays pronunciation guides and plays spoken translations with adjustable playback speed (`1.0x`), plus microphone voice input.
+- **PDF Document Parsing:** Extracts and translates text directly from uploaded PDF documents on the backend using `pypdf`.
+- **Phrase of the Day & Local History:** Surfaces curated cultural phrases with pronunciation and context alongside searchable **Recent History**, bookmarks, `Ctrl + K` quick commands, and **Light / Dark mode**.
+
+---
 
 ## Tech Stack
 
-- **Backend:** Python, FastAPI, Uvicorn, `requests`, `gTTS`, `pypdf`, `langdetect`
-- **Frontend:** HTML5, CSS3, ES6 JavaScript, Web Audio API, Web Speech API, `Tesseract.js` (client-side OCR)
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python, FastAPI, Uvicorn, `pypdf` |
+| **Translation & Audio** | Multi-engine neural translation with automatic fallback, Text-to-Speech (TTS) |
+| **Frontend** | Vanilla HTML5, CSS3 (glassmorphic minimalist UI), JavaScript |
 
-## Project Structure
+---
 
-```text
-CodeAlpha_LanguageTranslationTool/
-├── app.py                  # FastAPI server & REST API endpoints
-├── translator_engine.py    # Multi-engine translation, tone & lexicon logic
-├── requirements.txt        # Python dependencies
-├── .gitignore
-├── README.md
-└── static/
-    ├── index.html          # Workspace layout & interactive sections
-    ├── styles.css          # Light/dark themes, responsive layout & motion
-    ├── script.js           # Client state, live API calls, OCR & audio
-    └── favicon.svg         # App icon
+## Getting Started
+
+### 1. Clone the repository
+```bash
+git clone [https://github.com/k-m-rahaman/CodeAlpha_LanguageTranslationTool.git](https://github.com/k-m-rahaman/CodeAlpha_LanguageTranslationTool.git)
+cd CodeAlpha_LanguageTranslationTool
 ```
 
-## Run Locally
+### 2. Set up a virtual environment & install dependencies
+```bash
+python -m venv .venv
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/k-m-rahaman/CodeAlpha_LanguageTranslationTool.git](https://github.com/k-m-rahaman/CodeAlpha_LanguageTranslationTool.git)
-   cd CodeAlpha_LanguageTranslationTool
-   ```
+pip install -r requirements.txt
+```
 
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   ```
+### 3. Run the application
+```bash
+python app.py
+```
+*(Or run on a dedicated port: `python -m uvicorn app:app --host 127.0.0.1 --port 8001`)*
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+Open **`http://127.0.0.1:8001`** (or `:8000` if using default `app.py` settings) in your browser.
 
-4. Start the server:
-   ```bash
-   python app.py
-   ```
-   Open `http://127.0.0.1:8000` in your browser.
+---
 
-## Keyboard Shortcuts
+## Author
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl + K` | Open quick search command bar |
-| `Ctrl + Enter` | Translate immediately |
-| `Ctrl + Shift + S` | Swap source and target languages |
-| `Ctrl + L` | Listen to current translation |
+**Kazi Mustafijur Rahaman**  
+GitHub: [@k-m-rahaman](https://github.com/k-m-rahaman)  
+Built for the **CodeAlpha Artificial Intelligence Internship** (Task 1).
